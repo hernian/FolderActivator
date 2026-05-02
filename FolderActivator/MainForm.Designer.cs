@@ -36,11 +36,19 @@
             aboutToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
             exitToolStripMenuItem = new ToolStripMenuItem();
-            tabControl = new TabControl();
-            tabPage1 = new TabPage();
-            tabPage2 = new TabPage();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            listViewFolders = new ListView();
+            columnHeaderKey = new ColumnHeader();
+            columnHeaderFolder = new ColumnHeader();
+            flowLayoutPanel1 = new FlowLayoutPanel();
+            cancelButton = new Button();
+            acceptButton = new Button();
+            flowLayoutPanel2 = new FlowLayoutPanel();
+            openExplorerButton = new Button();
             contextMenuStrip.SuspendLayout();
-            tabControl.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
+            flowLayoutPanel1.SuspendLayout();
+            flowLayoutPanel2.SuspendLayout();
             SuspendLayout();
             // 
             // notifyIcon
@@ -79,43 +87,116 @@
             exitToolStripMenuItem.Size = new Size(167, 22);
             exitToolStripMenuItem.Text = "終了(&X)";
             // 
-            // tabControl
+            // tableLayoutPanel1
             // 
-            tabControl.Controls.Add(tabPage1);
-            tabControl.Controls.Add(tabPage2);
-            tabControl.Dock = DockStyle.Fill;
-            tabControl.Location = new Point(0, 0);
-            tabControl.Name = "tabControl";
-            tabControl.SelectedIndex = 0;
-            tabControl.Size = new Size(709, 222);
-            tabControl.TabIndex = 1;
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle());
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel1.Controls.Add(listViewFolders, 0, 0);
+            tableLayoutPanel1.Controls.Add(flowLayoutPanel1, 1, 1);
+            tableLayoutPanel1.Controls.Add(flowLayoutPanel2, 0, 1);
+            tableLayoutPanel1.Dock = DockStyle.Fill;
+            tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 2;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle());
+            tableLayoutPanel1.Size = new Size(847, 332);
+            tableLayoutPanel1.TabIndex = 1;
             // 
-            // tabPage1
+            // listViewFolders
             // 
-            tabPage1.Location = new Point(4, 24);
-            tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(701, 194);
-            tabPage1.TabIndex = 0;
-            tabPage1.Text = "アクティベート";
-            tabPage1.UseVisualStyleBackColor = true;
+            listViewFolders.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            listViewFolders.Columns.AddRange(new ColumnHeader[] { columnHeaderKey, columnHeaderFolder });
+            tableLayoutPanel1.SetColumnSpan(listViewFolders, 2);
+            listViewFolders.FullRowSelect = true;
+            listViewFolders.Location = new Point(3, 3);
+            listViewFolders.Name = "listViewFolders";
+            listViewFolders.Size = new Size(841, 279);
+            listViewFolders.TabIndex = 0;
+            listViewFolders.UseCompatibleStateImageBehavior = false;
+            listViewFolders.View = View.Details;
             // 
-            // tabPage2
+            // columnHeaderKey
             // 
-            tabPage2.Location = new Point(4, 24);
-            tabPage2.Name = "tabPage2";
-            tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(489, 194);
-            tabPage2.TabIndex = 1;
-            tabPage2.Text = "登録管理";
-            tabPage2.UseVisualStyleBackColor = true;
+            columnHeaderKey.Text = "キー";
+            // 
+            // columnHeaderFolder
+            // 
+            columnHeaderFolder.Text = "フォルダー";
+            // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.Anchor = AnchorStyles.Right;
+            flowLayoutPanel1.AutoSize = true;
+            flowLayoutPanel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            flowLayoutPanel1.Controls.Add(cancelButton);
+            flowLayoutPanel1.Controls.Add(acceptButton);
+            flowLayoutPanel1.Location = new Point(681, 288);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(163, 41);
+            flowLayoutPanel1.TabIndex = 1;
+            // 
+            // cancelButton
+            // 
+            cancelButton.Anchor = AnchorStyles.Left;
+            cancelButton.AutoSize = true;
+            cancelButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            cancelButton.DialogResult = DialogResult.Cancel;
+            cancelButton.Location = new Point(3, 3);
+            cancelButton.Name = "cancelButton";
+            cancelButton.Padding = new Padding(10, 5, 15, 5);
+            cancelButton.Size = new Size(88, 35);
+            cancelButton.TabIndex = 2;
+            cancelButton.Text = "キャンセル";
+            cancelButton.UseVisualStyleBackColor = true;
+            // 
+            // acceptButton
+            // 
+            acceptButton.Anchor = AnchorStyles.Left;
+            acceptButton.AutoSize = true;
+            acceptButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            acceptButton.DialogResult = DialogResult.OK;
+            acceptButton.Location = new Point(97, 3);
+            acceptButton.Name = "acceptButton";
+            acceptButton.Padding = new Padding(15, 5, 15, 5);
+            acceptButton.Size = new Size(63, 35);
+            acceptButton.TabIndex = 3;
+            acceptButton.Text = "OK";
+            acceptButton.UseVisualStyleBackColor = true;
+            // 
+            // flowLayoutPanel2
+            // 
+            flowLayoutPanel2.Anchor = AnchorStyles.Left;
+            flowLayoutPanel2.AutoSize = true;
+            flowLayoutPanel2.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            flowLayoutPanel2.Controls.Add(openExplorerButton);
+            flowLayoutPanel2.Location = new Point(3, 288);
+            flowLayoutPanel2.Name = "flowLayoutPanel2";
+            flowLayoutPanel2.Size = new Size(140, 41);
+            flowLayoutPanel2.TabIndex = 2;
+            // 
+            // openExplorerButton
+            // 
+            openExplorerButton.Anchor = AnchorStyles.Left;
+            openExplorerButton.AutoSize = true;
+            openExplorerButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            openExplorerButton.Location = new Point(3, 3);
+            openExplorerButton.Name = "openExplorerButton";
+            openExplorerButton.Padding = new Padding(10, 5, 10, 5);
+            openExplorerButton.Size = new Size(134, 35);
+            openExplorerButton.TabIndex = 1;
+            openExplorerButton.Text = "エクスプローラーを開く";
+            openExplorerButton.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
+            AcceptButton = acceptButton;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(709, 222);
-            Controls.Add(tabControl);
+            CancelButton = cancelButton;
+            ClientSize = new Size(847, 332);
+            Controls.Add(tableLayoutPanel1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             MinimizeBox = false;
@@ -123,7 +204,12 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FolderActivator";
             contextMenuStrip.ResumeLayout(false);
-            tabControl.ResumeLayout(false);
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
+            flowLayoutPanel1.ResumeLayout(false);
+            flowLayoutPanel1.PerformLayout();
+            flowLayoutPanel2.ResumeLayout(false);
+            flowLayoutPanel2.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -135,8 +221,14 @@
         private ToolStripMenuItem aboutToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator1;
         private ToolStripMenuItem exitToolStripMenuItem;
-        private TabControl tabControl;
-        private TabPage tabPage1;
-        private TabPage tabPage2;
+        private TableLayoutPanel tableLayoutPanel1;
+        private ListView listViewFolders;
+        private FlowLayoutPanel flowLayoutPanel1;
+        private Button cancelButton;
+        private Button acceptButton;
+        private ColumnHeader columnHeaderKey;
+        private ColumnHeader columnHeaderFolder;
+        private FlowLayoutPanel flowLayoutPanel2;
+        private Button openExplorerButton;
     }
 }

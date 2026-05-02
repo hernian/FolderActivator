@@ -25,12 +25,13 @@ namespace FolderActivator.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        public global::System.Collections.Specialized.StringCollection RegisteredFolders {
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SavedFolderList {
             get {
-                return ((global::System.Collections.Specialized.StringCollection)(this["RegisteredFolders"]));
+                return ((string)(this["SavedFolderList"]));
             }
             set {
-                this["RegisteredFolders"] = value;
+                this["SavedFolderList"] = value;
             }
         }
     }
