@@ -184,19 +184,21 @@
             // 
             // acceptButton
             // 
+            acceptButton.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             acceptButton.AutoSize = true;
             acceptButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             acceptButton.DialogResult = DialogResult.OK;
             acceptButton.Location = new Point(13, 53);
             acceptButton.Name = "acceptButton";
             acceptButton.Padding = new Padding(5);
-            acceptButton.Size = new Size(43, 35);
-            acceptButton.TabIndex = 1;
+            acceptButton.Size = new Size(73, 35);
+            acceptButton.TabIndex = 0;
             acceptButton.Text = "OK";
             acceptButton.UseVisualStyleBackColor = true;
             // 
             // cancelButton
             // 
+            cancelButton.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             cancelButton.AutoSize = true;
             cancelButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             cancelButton.DialogResult = DialogResult.Cancel;
