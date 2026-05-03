@@ -34,5 +34,17 @@ namespace FolderActivator.Properties {
                 this["SavedFolderList"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int HotKey {
+            get {
+                return ((int)(this["HotKey"]));
+            }
+            set {
+                this["HotKey"] = value;
+            }
+        }
     }
 }
