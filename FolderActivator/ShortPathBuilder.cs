@@ -8,6 +8,39 @@ namespace FolderActivator
     {
         private const string TRUNCATED_SEGMENT = "…";
 
+        private static IReadOnlyList<int> CreateReplaceOrderList(int n)
+        {
+            // 1..n を作る
+            var src = Enumerable.Range(0, n).ToList();
+
+            // 先頭と末尾を除いた中央部分
+            var midList = src.Skip(1).Take(n - 2).ToList();
+
+            int count = midList.Count;
+            if (count == 0)
+                return new List<int>(); // N <= 2 の場合は空
+
+            // 中央インデックス（0-based）
+            int center = count / 2;
+
+            var result = new List<int>(count);
+            result.Add(midList[center]);
+
+            int offset = 1;
+            while (center - offset >= 0 || center + offset < count)
+            {
+                if (center + offset < count)
+                    result.Add(midList[center + offset]);
+
+                if (center - offset >= 0)
+                    result.Add(midList[center - offset]);
+
+                offset++;
+            }
+
+            return result;
+        }
+
         public int MaxWidth { get; private set; }
         private readonly Control _control;
         private readonly int _maxWidth;
@@ -58,12 +91,8 @@ namespace FolderActivator
             if (pathSegments.Count == 1)
                 return pathSegments[0];
 
-            // 置き換え可能なインデックスのリスト (1から最後の1つ前まで)
-            var replaceableIndices = new List<int>();
-            for (int i = 1; i < pathSegments.Count - 1; i++)
-            {
-                replaceableIndices.Add(i);
-            }
+            // 置き換え可能なインデックスのリスト
+            var replaceableIndices = CreateReplaceOrderList(pathSegments.Count);
 
             // 現在の状態を保持する配列
             var segments = new string[pathSegments.Count];
